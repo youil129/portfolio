@@ -1,0 +1,57 @@
+{
+  "_설명": "필리 메인 캡처 위에 겹치는 슬라이더. 숫자는 캡처(1280px 폭) 기준 px. scripts/capture-feely-slides.mjs 결과로 만든다.",
+  "page": {
+    "w": 1280,
+    "h": 1594
+  },
+  "slider": {
+    "x": 0,
+    "y": 883,
+    "w": 1280,
+    "h": 500
+  },
+  "prev": {
+    "x": 30,
+    "y": 1113,
+    "w": 40,
+    "h": 40
+  },
+  "next": {
+    "x": 1210,
+    "y": 1113,
+    "w": 40,
+    "h": 40
+  },
+  "dots": [
+    {
+      "x": 611,
+      "y": 1358,
+      "w": 10,
+      "h": 10
+    },
+    {
+      "x": 629,
+      "y": 1359,
+      "w": 8,
+      "h": 8
+    },
+    {
+      "x": 645,
+      "y": 1359,
+      "w": 8,
+      "h": 8
+    },
+    {
+      "x": 661,
+      "y": 1359,
+      "w": 8,
+      "h": 8
+    }
+  ],
+  "images": [
+    "assets/feely/main-slide-1.webp",
+    "assets/feely/main-slide-2.webp",
+    "assets/feely/main-slide-3.webp",
+    "assets/feely/main-slide-4.webp"
+  ]
+}

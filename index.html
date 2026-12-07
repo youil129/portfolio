@@ -1,367 +1,453 @@
-<!doctype html>
+<!DOCTYPE html>
+<!-- 역할: 민지선 포트폴리오 제출용 한 장짜리 사이트. 이 파일은 scripts/build-site.mjs가 content/*.md로 만든다. 직접 고치지 말고 content/를 고친 뒤 다시 빌드한다. -->
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>민지선 포트폴리오</title>
-    <meta name="description" content="UI/UX 디자이너 민지선의 포트폴리오: 온밤, 필리, 책크인" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="민지선 포트폴리오" />
-    <meta property="og:description" content="수면 루틴 앱 온밤 UI/UX, AI 감정 상담 서비스 필리, 독서 앱 기획 책크인" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231C2333'/><rect x='8' y='8' width='16' height='16' fill='none' stroke='%23F3F4F1' stroke-width='3'/></svg>" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <!-- JS가 켜져 있으면 화면을 하나씩만 보여 준다 (styles.css 의 .js 규칙) -->
-    <script>document.documentElement.classList.add('js');</script>
-    <script type="module" crossorigin src="./assets/index-B1Z7xa7v.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DUokNjgS.css">
-  </head>
-  <body>
-    <div id="app"><div class="site-bg" aria-hidden="true">
-    <video class="site-bg__video" muted loop playsinline preload="none" poster="media/home-rain-poster.jpg" data-src="media/home-rain.mp4"></video>
-  </div><div class="layout"><aside class="side">
-    <nav aria-label="Menu" lang="en">
-      <ul class="side__menu"><li><a href="#home" data-link="home">About</a></li></ul>
-      <p class="side__label" id="menu-main">Projects</p><ul class="side__menu" aria-labelledby="menu-main"><li><a href="#chaekin" data-link="chaekin">Chaekin</a></li><li><a href="#feely" data-link="feely">Feely</a></li></ul><p class="side__label" id="menu-personal">Ongoing Personal Projects</p><ul class="side__menu" aria-labelledby="menu-personal"><li><a href="#onbam" data-link="onbam">ONBAM</a></li><li><a href="#naesarang" data-link="naesarang" lang="ko">내 사랑</a></li><li><a href="#milliroom" data-link="milliroom">Milliroom</a></li></ul>
-    </nav>
-  </aside><main class="content"><section class="view view--home" id="view-home" data-view="home" aria-labelledby="home-title">
-    <div class="hero">
-      <h1 id="home-title">민지선</h1>
-      <dl class="facts">
-        <div><dt>생년월일</dt><dd>1995.01.29</dd></div><div><dt>휴대폰</dt><dd><a href="tel:01066140129">010-6614-0129</a></dd></div><div><dt>이메일</dt><dd><a href="mailto:youil95129@gmail.com">youil95129@gmail.com</a></dd></div><div><dt>교육</dt><dd>스마트인재개발원 헬스케어 AX 서비스 개발 과정 1회차</dd></div><div><dt>사용 툴</dt><dd>ChatGPT, Claude, Photoshop, After Effects, Premiere Pro</dd></div>
-      </dl>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>민지선 포트폴리오</title>
+<meta name="description" content="기획하고, 화면으로 만들고, AI를 도구로 다듬는 디자이너입니다. 직접 해본 프로젝트 다섯 개를 모았습니다." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MIN JISEON" />
+<meta property="og:title" content="MIN JISEON · 민지선 포트폴리오" />
+<meta property="og:description" content="기획하고, 화면으로 만들고, AI를 도구로 다듬는 디자이너입니다. 직접 해본 프로젝트 다섯 개를 모았습니다." />
+<meta property="og:url" content="https://youil129.github.io/pf_1/" />
+<meta property="og:image" content="https://youil129.github.io/pf_1/assets/og-image-v2.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&display=swap" />
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+<a class="skip" href="#work">본문으로 건너뛰기</a>
+<header class="bar">
+  <a class="logo" href="#top" lang="en">MIN JISEON</a>
+  <nav aria-label="주요 메뉴">
+    <a href="#work">프로젝트</a>
+    <a href="#about">소개</a>
+    <a href="#contact">연락처</a>
+  </nav>
+</header>
+
+<main>
+<section class="cover" id="top" aria-labelledby="cover-title">
+  <div class="hero wrap">
+    <div class="copy">
+      <p class="eyebrow"><i class="dot" aria-hidden="true"></i>PORTFOLIO</p>
+      <h1 class="display" id="cover-title" lang="en">MIN<br />JISEON<span class="sr-only"> (민지선)</span></h1>
+      <p class="kname">민지선</p>
+      <p class="lead">기획하고, 화면으로 만들고, AI를 도구로 다듬는 디자이너입니다. 직접 해본 프로젝트 다섯 개를 모았습니다.</p>
+      <div class="cta"><a class="btn btn--solid" href="#work">프로젝트 보기</a><a class="btn btn--line" href="#about">소개</a></div>
     </div>
-    <div class="feed" aria-label="프로젝트 목록"><h2 class="feed__heading">진행한 프로젝트</h2><div class="feed__group"><a class="feed__row panel" href="#chaekin">
-            <div class="feed__media" aria-hidden="true"></div>
-            <div class="feed__divider" aria-hidden="true"></div>
-            <div class="feed__text">
-              <h3>책크인 <span class="title__en" lang="en">Chaekin</span></h3>
-              <p class="lede">책 고르기 어렵고 읽을 시간이 없는 사람을 위한 독서 앱 기획.<br />4일 동안 기능을 앱 화면으로 설계</p>
-              <dl class="feed__meta">
-                <div><dt>역할</dt><dd>UI 화면 구성, 화면 시안 제작</dd></div>
-                <div><dt>기간</dt><dd>2026.07.21 – 07.24</dd></div>
-                <div><dt>팀</dt><dd>경없경(경훈 없는 경훈 팀), 4명</dd></div>
-                <div><dt>사용 툴</dt><dd>ChatGPT, Photoshop</dd></div>
-                <div class="feed__meta--full"><dt>디자인 시스템</dt><dd>올리브 그린 강조색, 크림 배경, 둥근 흰 카드</dd></div>
-                
-              </dl>
-            </div>
-          </a><a class="feed__row panel feed__row--rev" href="#feely">
-            <div class="feed__media" aria-hidden="true"></div>
-            <div class="feed__divider" aria-hidden="true"></div>
-            <div class="feed__text">
-              <h3>필리 <span class="title__en" lang="en">Feely</span></h3>
-              <p class="lede">웹캠으로 표정을 읽고 AI 상담사와 대화하는 웹 감정 상담 서비스.<br />메인·마일리지샵·마이페이지 디자인</p>
-              <dl class="feed__meta">
-                <div><dt>역할</dt><dd>메인(소개·상담 대시보드), 마일리지샵, 마이페이지 화면 디자인.<br />바이브 코딩으로 직접 구현</dd></div>
-                <div><dt>기간</dt><dd>2026.08.12 – 09.29</dd></div>
-                <div><dt>팀</dt><dd>알파케어, 6명</dd></div>
-                <div><dt>사용 툴</dt><dd>ChatGPT, Photoshop</dd></div>
-                <div class="feed__meta--full"><dt>디자인 시스템</dt><dd>청록을 강조색, 짙은 청록을 가격·숫자 같은 정보 글자에 사용</dd></div>
-                <div class="feed__meta--full"><dt>색상</dt><dd class="feed__swatches"><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#0D9488" aria-hidden="true"></span>#0D9488</span><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#1F6170" aria-hidden="true"></span>#1F6170</span><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#111827" aria-hidden="true"></span>#111827</span><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#6b7280" aria-hidden="true"></span>#6B7280</span></dd></div>
-              </dl>
-            </div>
-          </a></div><h2 class="feed__heading">진행 중인 프로젝트</h2><div class="feed__group"><a class="feed__row panel" href="#onbam">
-            <div class="feed__media" aria-hidden="true"></div>
-            <div class="feed__divider" aria-hidden="true"></div>
-            <div class="feed__text">
-              <h3>온밤 <span class="title__en" lang="en">ONBAM</span> <span class="status">진행 중</span></h3>
-              <p class="lede">잠들기 전 감정을 정리하고 수면 루틴을 돕는 모바일 앱.<br />어젯밤 잠을 하늘의 별과 해로 표현</p>
-              <dl class="feed__meta">
-                <div><dt>역할</dt><dd>UI/UX 디자인 전체 (화면 설계, 디자인 시스템, 인터랙션).<br />바이브 코딩으로 직접 구현</dd></div>
-                <div><dt>기간</dt><dd>2026.10.21 – 12.16</dd></div>
-                <div><dt>팀</dt><dd>끝내조, 6명</dd></div>
-                <div><dt>사용 툴</dt><dd>Claude, ChatGPT</dd></div>
-                <div class="feed__meta--full"><dt>디자인 시스템</dt><dd>기본 색은 밤하늘 남색과 달빛 노랑 두 가지.<br />노랑은 마이크·수면모드 시작처럼 손이 가야 하는 곳에만</dd></div>
-                <div class="feed__meta--full"><dt>색상</dt><dd class="feed__swatches"><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#303b60" aria-hidden="true"></span>#303B60</span><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#e7b878" aria-hidden="true"></span>#E7B878</span><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#f5f5fa" aria-hidden="true"></span>#F5F5FA</span><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#e8ebf8" aria-hidden="true"></span>#E8EBF8</span><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#aeb8e8" aria-hidden="true"></span>#AEB8E8</span><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#1c2238" aria-hidden="true"></span>#1C2238</span></dd></div>
-              </dl>
-            </div>
-          </a><a class="feed__row panel feed__row--rev" href="#naesarang">
-            <div class="feed__media" aria-hidden="true"></div>
-            <div class="feed__divider" aria-hidden="true"></div>
-            <div class="feed__text">
-              <h3>내 사랑 <span class="title__en" lang="en">My Love</span> <span class="status">진행 중</span></h3>
-              <p class="lede">반려동물을 현실 시간에 맞춰 키우는 웹 육성 게임.<br />HTML 파일 하나로 동작</p>
-              <dl class="feed__meta">
-                <div><dt>역할</dt><dd>게임 기획, 화면 설계, 캐릭터 이미지 프롬프트 작성.<br />바이브 코딩으로 직접 구현</dd></div>
-                <div><dt>기간</dt><dd>2026.11 ~</dd></div>
-                <div><dt>팀</dt><dd>개인</dd></div>
-                <div><dt>사용 툴</dt><dd>Claude</dd></div>
-                <div class="feed__meta--full"><dt>디자인 시스템</dt><dd>글꼴은 Gothic A1 하나, 굵기와 크기로 위계</dd></div>
-                <div class="feed__meta--full"><dt>색상</dt><dd class="feed__swatches"><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#FFC18C" aria-hidden="true"></span>#FFC18C</span><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#FFD1B3" aria-hidden="true"></span>#FFD1B3</span><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#F5B0B5" aria-hidden="true"></span>#F5B0B5</span><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#FFF0DE" aria-hidden="true"></span>#FFF0DE</span><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#F6E49C" aria-hidden="true"></span>#F6E49C</span><span class="feed__swatch"><span class="feed__swatch__dot" style="background:#182443" aria-hidden="true"></span>#182443</span></dd></div>
-              </dl>
-            </div>
-          </a><a class="feed__row panel" href="#milliroom">
-            <div class="feed__media" aria-hidden="true"></div>
-            <div class="feed__divider" aria-hidden="true"></div>
-            <div class="feed__text">
-              <h3>밀리룸 <span class="title__en" lang="en">Milliroom</span> <span class="status">진행 중</span></h3>
-              <p class="lede">방을 mm 단위로 그리고 가구를 치수대로 배치해 보는 웹 인테리어 평면도 도구</p>
-              <dl class="feed__meta">
-                <div><dt>역할</dt><dd>기획, 화면 설계.<br />바이브 코딩으로 직접 구현</dd></div>
-                <div><dt>기간</dt><dd>2026.11 ~</dd></div>
-                <div><dt>팀</dt><dd>개인</dd></div>
-                <div><dt>사용 툴</dt><dd>Claude</dd></div>
-                <div class="feed__meta--full"><dt>디자인 시스템</dt><dd>색, 글꼴, 간격은 디자인 토큰 파일 한 곳에만 정의하고 화면은 그 값만 사용</dd></div>
-                
-              </dl>
-            </div>
-          </a></div></div>
-  </section><article class="view panel" id="view-chaekin" data-view="chaekin" data-project="chaekin" aria-labelledby="chaekin-title">
-    
-    <div class="intro">
-      <h2 class="title" id="chaekin-title">책크인 <span class="title__en" lang="en">Chaekin</span></h2>
-      <p class="lede">책 고르기 어렵고 읽을 시간이 없는 사람을 위한 독서 앱 기획.<br />4일 동안 기능을 앱 화면으로 설계</p>
-      <dl class="meta">
-        <div><dt>역할</dt><dd>UI 화면 구성, 화면 시안 제작</dd></div>
-        <div><dt>기간</dt><dd>2026.07.21 – 07.24</dd></div>
-        <div><dt>팀</dt><dd>경없경(경훈 없는 경훈 팀), 4명</dd></div>
-        <div><dt>사용 툴</dt><dd>ChatGPT, Photoshop</dd></div>
-      </dl>
-      
-    </div>
-    <section class="case">
-    <h3 class="case__heading">사용자 분석 · 디자인 기획</h3>
-    <div class="case__text"><ul><li>페르소나: 책 고르기 어렵고 끝까지 읽기 힘든 30대 직장인</li><li>독서를 막는 이유 1위: 시간·체력 부족(28.3%)</li><li>방향: 쉽게 고르고, 짧은 틈에 읽고, 계속 읽을 이유 주기</li></ul></div>
-    <div class="slider" data-slider>
-    <div class="slider__viewport">
-      <div class="slider__track"><div class="slider__slide" aria-roledescription="slide" aria-label="1 / 7"><figure class="shot shot--doc">
-    <img src="shots/chaekin/persona.jpg" alt="책크인 발표 자료: 30세 페르소나 소개" width="1920" height="1080" loading="lazy" decoding="async" /><figcaption>페르소나</figcaption>
-  </figure></div><div class="slider__slide" aria-roledescription="slide" aria-label="2 / 7"><figure class="shot shot--doc">
-    <img src="shots/chaekin/hypothesis.jpg" alt="책크인 발표 자료: 책을 읽지 못하는 이유 네 가지 가설" width="1920" height="1080" loading="lazy" decoding="async" /><figcaption>가설</figcaption>
-  </figure></div><div class="slider__slide" aria-roledescription="slide" aria-label="3 / 7"><figure class="shot shot--doc">
-    <img src="shots/chaekin/data-habit.jpg" alt="어릴 때 독서 습관과 성인 독서의 관계를 보여 주는 원그래프" width="1920" height="1080" loading="lazy" decoding="async" /><figcaption>독서 습관</figcaption>
-  </figure></div><div class="slider__slide" aria-roledescription="slide" aria-label="4 / 7"><figure class="shot shot--doc">
-    <img src="shots/chaekin/data-purpose.jpg" alt="연령대별 독서 목적 막대그래프와 전체 독서 목적 도넛 차트" width="1920" height="1080" loading="lazy" decoding="async" /><figcaption>책 고르기</figcaption>
-  </figure></div><div class="slider__slide" aria-roledescription="slide" aria-label="5 / 7"><figure class="shot shot--doc">
-    <img src="shots/chaekin/data-time.jpg" alt="연령대별 시간·체력 부족 응답 비율과 독서 저해 요인 그래프" width="1920" height="1080" loading="lazy" decoding="async" /><figcaption>시간 부족</figcaption>
-  </figure></div><div class="slider__slide" aria-roledescription="slide" aria-label="6 / 7"><figure class="shot shot--doc">
-    <img src="shots/chaekin/data-digital.jpg" alt="도서관 방문자와 1인당 대출 수, 인터넷 매체 읽기 비중 변화 그래프" width="1920" height="1080" loading="lazy" decoding="async" /><figcaption>디지털 매체</figcaption>
-  </figure></div><div class="slider__slide" aria-roledescription="slide" aria-label="7 / 7"><figure class="shot shot--doc">
-    <img src="shots/chaekin/solution.jpg" alt="책크인 솔루션 기능 목록" width="1920" height="1080" loading="lazy" decoding="async" /><figcaption>솔루션 기능</figcaption>
-  </figure></div></div>
-    </div>
-    <div class="slider__nav">
-      <button type="button" class="slider__btn" data-dir="-1" aria-label="이전 이미지"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><polygon points="13,1 13,15 1,8" fill="currentColor"/></svg></button>
-      <span class="slider__count" aria-live="polite">1 / 7</span>
-      <button type="button" class="slider__btn" data-dir="1" aria-label="다음 이미지"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><polygon points="1,1 1,15 13,8" fill="currentColor"/></svg></button>
+    <div class="marquee" aria-label="프로젝트 카드">
+      <div class="track">
+        <div class="set">
+        <a class="card" href="#chaekin">
+          <span class="shot"><img src="assets/chaekin/collage-main.webp" alt="" width="1600" height="1000" /></span>
+          <span class="lbl">01 CHAEKIN · 완료</span>
+        </a>
+        <a class="card" href="#feely">
+          <span class="shot"><img src="assets/feely/main-hero.jpg" alt="" width="1600" height="1000" /></span>
+          <span class="lbl">02 FEELY · 완료</span>
+        </a>
+        <a class="card is-now" href="#onbam">
+          <span class="shot"><img src="assets/onbam/banner-sky.webp" alt="" width="1600" height="1000" /></span>
+          <span class="lbl">03 ONBAM · 진행 중</span>
+        </a>
+        <a class="card" href="#naesarang">
+          <span class="shot"><img src="assets/naesarang/home.jpg" alt="" width="1600" height="1000" /></span>
+          <span class="lbl">04 MY LOVE · 진행 중</span>
+        </a>
+        <a class="card" href="#milliroom">
+          <span class="shot"><img src="assets/milliroom/main-page.webp" alt="" width="1600" height="1000" /></span>
+          <span class="lbl">05 MILLIROOM · 기획 중</span>
+        </a>
+        </div>
+        <div class="set" aria-hidden="true">
+        <a class="card" href="#chaekin" tabindex="-1">
+          <span class="shot"><img src="assets/chaekin/collage-main.webp" alt="" width="1600" height="1000" /></span>
+          <span class="lbl">01 CHAEKIN · 완료</span>
+        </a>
+        <a class="card" href="#feely" tabindex="-1">
+          <span class="shot"><img src="assets/feely/main-hero.jpg" alt="" width="1600" height="1000" /></span>
+          <span class="lbl">02 FEELY · 완료</span>
+        </a>
+        <a class="card is-now" href="#onbam" tabindex="-1">
+          <span class="shot"><img src="assets/onbam/banner-sky.webp" alt="" width="1600" height="1000" /></span>
+          <span class="lbl">03 ONBAM · 진행 중</span>
+        </a>
+        <a class="card" href="#naesarang" tabindex="-1">
+          <span class="shot"><img src="assets/naesarang/home.jpg" alt="" width="1600" height="1000" /></span>
+          <span class="lbl">04 MY LOVE · 진행 중</span>
+        </a>
+        <a class="card" href="#milliroom" tabindex="-1">
+          <span class="shot"><img src="assets/milliroom/main-page.webp" alt="" width="1600" height="1000" /></span>
+          <span class="lbl">05 MILLIROOM · 기획 중</span>
+        </a>
+        </div>
+      </div>
     </div>
   </div>
-  </section><section class="case">
-    <h3 class="case__heading">디자인 시스템</h3>
-    <div class="case__text"><ul><li>올리브 그린 강조색, 크림 배경, 둥근 흰 카드</li><li>모든 화면 같은 상단 구조와 하단 탭 4개</li></ul></div>
-    
-  </section><section class="case">
-    <h3 class="case__heading">AI 활용 과정</h3>
-    <div class="case__text"><ul><li>프롬프트 설계: ChatGPT 이미지 생성으로 화면 시안 7장 제작</li><li>결과물 개선: 쓸 수 있는 시안이 나올 때까지 반복 생성·수정</li><li>문제 해결: 7장의 색·카드·탭 구조를 같게 맞춰 한 앱처럼 통일</li></ul></div>
-    
-  </section><section class="case">
-    <h3 class="case__heading">최종 디자인</h3>
-    <div class="case__text"><ul><li>찾기: 키워드 선택 → 책 추천</li><li>나누기·모으기: 중고거래, 혜택</li><li>이어 읽기: 책갈피, 잠금화면, 알림바</li></ul></div>
-    <div class="shots-rows" style="--per-row:4"><div class="shots-row"><figure class="shot shot--phone">
-    <img src="shots/chaekin/keyword.png" alt="책크인 시안: 장르 아이콘 타일, 금액·페이지 수 칩과 슬라이더" width="728" height="1568" loading="lazy" decoding="async" /><figcaption>키워드 선택</figcaption>
-  </figure><figure class="shot shot--phone">
-    <img src="shots/chaekin/recommend.png" alt="책크인 시안: 조건 요약과 책마다 구매·대여·전자책 가격 카드" width="728" height="1568" loading="lazy" decoding="async" /><figcaption>책 추천</figcaption>
-  </figure><figure class="shot shot--phone">
-    <img src="shots/chaekin/usedtrade.png" alt="책크인 시안: 판매하기·구매하기 두 카드" width="728" height="1568" loading="lazy" decoding="async" /><figcaption>중고거래</figcaption>
-  </figure></div><div class="shots-row"><figure class="shot shot--phone">
-    <img src="shots/chaekin/benefit.png" alt="책크인 시안: 적립금, 이달의 독서왕, 출석체크" width="711" height="1531" loading="lazy" decoding="async" /><figcaption>혜택</figcaption>
-  </figure><figure class="shot shot--phone">
-    <img src="shots/chaekin/bookmark.png" alt="책크인 시안: 마지막 문장과 줄거리 요약이 있는 책갈피" width="712" height="1531" loading="lazy" decoding="async" /><figcaption>책갈피</figcaption>
-  </figure><figure class="shot shot--phone">
-    <img src="shots/chaekin/lockscreen.png" alt="책크인 시안: 잠금화면 위 읽던 책 진행 카드" width="712" height="1531" loading="lazy" decoding="async" /><figcaption>잠금화면</figcaption>
-  </figure><figure class="shot shot--phone">
-    <img src="shots/chaekin/notification.png" alt="책크인 시안: 잠금화면 위 책 속 한 문장 알림" width="711" height="1531" loading="lazy" decoding="async" /><figcaption>알림바</figcaption>
-  </figure></div></div>
-  </section>
-  </article><article class="view panel" id="view-feely" data-view="feely" data-project="feely" aria-labelledby="feely-title">
-    
-    <div class="intro">
-      <h2 class="title" id="feely-title">필리 <span class="title__en" lang="en">Feely</span></h2>
-      <p class="lede">웹캠으로 표정을 읽고 AI 상담사와 대화하는 웹 감정 상담 서비스.<br />메인·마일리지샵·마이페이지 디자인</p>
+  <div class="strip wrap-m">
+    <div class="cell"><span class="k">PROJECTS</span><span class="v">05</span></div>
+    <div class="cell"><span class="k">완료 · 진행 중 · 기획 중</span><span class="v">2 · 2 · 1</span></div>
+    <div class="cell"><span class="k">AX 헬스케어 개발 과정 (수료 예정)</span><span class="v v--ko">2026.06.19 – 12.16</span></div>
+    <div class="cell timeline">
+      <span class="k">2026 · 07 — 12</span>
+      <div class="dots" role="img" aria-label="프로젝트별 진행한 달 (행: 프로젝트 01~05, 열: 7~12월)">
+        <i class="on"></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on hot"></i>
+        <i></i><i></i><i></i><i></i><i class="on"></i><i class="on hot"></i>
+        <i></i><i></i><i></i><i></i><i class="on"></i><i class="on hot"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="index wrap" id="work" aria-labelledby="work-title">
+  <h2 class="section-label" id="work-title">PROJECTS</h2>
+  <ol>
+      <li><a href="#chaekin">
+        <span class="no">01</span>
+        <span class="t"><b lang="en">CHAEKIN</b><span>책크인</span></span>
+        <span class="d">책 고르기가 어렵고 읽을 시간이 없는 30대 직장인을 위해 기획한 독서 앱입니다. 쉽게 고르고, 짧은 틈에 읽고, 계속 읽을 이유를 주는 것을 목표로 했습니다.</span>
+        <span class="state state--done"><i class="dot" aria-hidden="true"></i>완료 · 기획·시안</span>
+      </a></li>
+      <li><a href="#feely">
+        <span class="no">02</span>
+        <span class="t"><b lang="en">FEELY</b><span>필리</span></span>
+        <span class="d">웹캠으로 표정을 읽고 AI 상담사와 대화하며 감정을 돌아보는 웹 서비스입니다. 시간·장소·비용 부담 없이 상담에 다가가고, 글만으로는 놓치는 표정까지 함께 읽는 것을 목표로 했습니다.</span>
+        <span class="state state--done"><i class="dot" aria-hidden="true"></i>완료</span>
+      </a></li>
+      <li><a href="#onbam">
+        <span class="no">03</span>
+        <span class="t"><b lang="en">ONBAM</b><span>온밤</span></span>
+        <span class="d">밤토리 캐릭터와 대화하며 하루를 돌아보는 AI 공감형 웹앱입니다. 공감형 대화와 루틴으로 취침 전 휴식과 아침 활동을 돕는 것을 목표로 합니다.</span>
+        <span class="state state--ing"><i class="dot" aria-hidden="true"></i>진행 중</span>
+      </a></li>
+      <li><a href="#naesarang">
+        <span class="no">04</span>
+        <span class="t"><b lang="en">MY LOVE</b><span>내 사랑</span></span>
+        <span class="d">반려동물을 키우는 육성 웹 게임입니다. saaskr 게임 공모전 출품을 목표로, 공모전 규칙에 맞춰 만들고 있습니다.</span>
+        <span class="state state--ing"><i class="dot" aria-hidden="true"></i>진행 중</span>
+      </a></li>
+      <li><a href="#milliroom">
+        <span class="no">05</span>
+        <span class="t"><b lang="en">MILLIROOM</b><span>밀리룸</span></span>
+        <span class="d">방 분위기를 바꾸거나 새 가구를 들이기 전에, 웹 브라우저에서 인테리어를 직접 조작하며 미리 해보는 서비스입니다.</span>
+        <span class="state state--plan"><i class="dot" aria-hidden="true"></i>기획 중</span>
+      </a></li>
+  </ol>
+</section>
+
+<article class="case" id="chaekin" aria-labelledby="chaekin-title">
+  <header class="case-hero wrap">
+    <p class="eyebrow"><i class="dot" aria-hidden="true"></i>01 / 05 · 팀 프로젝트</p>
+    <h2 class="display case-title" id="chaekin-title" lang="en">CHAEKIN<span class="sr-only"> (책크인)</span></h2>
+    <div class="case-intro">
+      <div>
+        <p class="kname">책크인</p>
+        <p class="lead">책 고르기가 어렵고 읽을 시간이 없는 30대 직장인을 위해 기획한 독서 앱입니다. 쉽게 고르고, 짧은 틈에 읽고, 계속 읽을 이유를 주는 것을 목표로 했습니다.</p>
+        <p class="case-state"><span class="state state--done"><i class="dot" aria-hidden="true"></i>완료 · 기획·시안</span></p>
+      </div>
       <dl class="meta">
-        <div><dt>역할</dt><dd>메인(소개·상담 대시보드), 마일리지샵, 마이페이지 화면 디자인.<br />바이브 코딩으로 직접 구현</dd></div>
+        <div><dt>기간</dt><dd>2026.07.21 – 07.24 (4일)</dd></div>
+        <div><dt>팀</dt><dd>경없경 팀 (경훈 없는 경훈팀), 4명</dd></div>
+        <div class="mine"><dt>내 역할</dt><dd>자료 조사(SW 서비스 분석서), 요구사항 정의서 작성 참여, 앱 목업 제작, 발표 PPT 제작</dd></div>
+        <div class="wide"><dt>툴</dt><dd>ChatGPT, Photoshop</dd></div>
+      </dl>
+    </div>
+  </header>
+  <section class="stage-wrap">
+    <div class="stage stage--1 stage--has-wide" aria-label="책크인 대표 화면">
+      <figure class="screen screen--wide screen--front">
+        <figcaption class="tag">메인 이미지</figcaption>
+        <img src="assets/chaekin/main.webp" alt="책크인 메인 이미지 화면" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+  <div class="case-body wrap">
+      <div class="row">
+        <p class="row-label" lang="en">MY ROLE</p>
+        <div class="row-body"><h4 class="row-title">내 역할</h4><ul class="bullets"><li>자료 조사: SW 서비스 분석서 작성</li><li>요구사항 정의서 작성 참여</li><li>앱 목업 제작</li><li>최종 발표 PPT 제작</li></ul></div>
+        
+      </div>
+      <div class="row">
+        <p class="row-label" lang="en">PROCESS</p>
+        <div class="row-body"><h4 class="row-title">과정</h4><ol class="steps"><li>자료 조사: SW 서비스 분석서를 작성하고, 팀과 함께 요구사항 정의서를 정리했습니다.</li><li>기능 정리: 키워드로 찾기 → 책 추천, 중고거래·혜택, 책갈피·잠금화면·알림바로 나눴습니다.</li><li>목업 제작: 모든 화면이 같은 상단 구조와 하단 탭 4개를 공유하도록 맞췄습니다.</li><li>PPT 제작: 팀원들이 만든 조사 자료와 직접 만든 앱 목업을 모아 최종 발표 자료(20쪽)를 만들었습니다.</li></ol></div>
+        
+      </div>
+      <div class="row">
+        <p class="row-label" lang="en">AI WORKFLOW</p>
+        <div class="row-body"><div class="ai"><h4>AI 활용 과정</h4><p>ChatGPT 이미지 생성으로 화면 시안 7장을 만들었습니다. 결과물마다 색, 카드, 탭 구조가 달라서 반복해서 고쳐 하나의 화면 체계로 맞췄습니다.</p></div></div>
+        
+      </div>
+      <div class="row">
+        <p class="row-label" lang="en">WORKS</p>
+        <div class="row-body"><h4 class="row-title">작업물</h4><p>발표 자료의 SW 솔루션 기능 하나마다 화면 한 장을 만들었습니다. 7장 모두 같은 상단 구조와 하단 탭 4개를 공유하도록 맞췄습니다.</p></div>
+        <div class="gallery gallery--phone"><figure><img src="assets/chaekin/cut/keyword.webp" alt="책크인 키워드로 찾기" loading="lazy" /><figcaption><b>키워드로 찾기</b><span>장르·금액·분량을 한 화면에서 고르는 첫 화면입니다.</span></figcaption></figure><figure><img src="assets/chaekin/cut/recommend.webp" alt="책크인 책 추천" loading="lazy" /><figcaption><b>책 추천</b><span>추천 책을 읽을 방법(구매·대여·e-book 등)을 고르게 했습니다.</span></figcaption></figure><figure><img src="assets/chaekin/cut/usedtrade.webp" alt="책크인 중고거래" loading="lazy" /><figcaption><b>중고거래</b><span>책을 중고로 사고파는 화면입니다.</span></figcaption></figure><figure><img src="assets/chaekin/cut/benefit.webp" alt="책크인 혜택" loading="lazy" /><figcaption><b>혜택</b><span>적립금을 받는 방법을 한곳에 모았습니다.</span></figcaption></figure><figure><img src="assets/chaekin/cut/bookmark.webp" alt="책크인 책갈피" loading="lazy" /><figcaption><b>책갈피</b><span>마지막으로 읽은 문장과 앞 줄거리를 보여 줍니다.</span></figcaption></figure><figure><img src="assets/chaekin/cut/lockscreen.webp" alt="책크인 잠금화면" loading="lazy" /><figcaption><b>잠금화면</b><span>잠금화면에 책 한 줄을 띄웁니다.</span></figcaption></figure><figure><img src="assets/chaekin/cut/notification.webp" alt="책크인 알림" loading="lazy" /><figcaption><b>알림</b><span>알림바에서 읽은 위치를 바로 확인합니다.</span></figcaption></figure></div>
+      </div>
+      
+      
+  </div>
+</article>
+
+<article class="case" id="feely" aria-labelledby="feely-title">
+  <header class="case-hero wrap">
+    <p class="eyebrow"><i class="dot" aria-hidden="true"></i>02 / 05 · 팀 프로젝트</p>
+    <h2 class="display case-title" id="feely-title" lang="en">FEELY<span class="sr-only"> (필리)</span></h2>
+    <div class="case-intro">
+      <div>
+        <p class="kname">필리</p>
+        <p class="lead">웹캠으로 표정을 읽고 AI 상담사와 대화하며 감정을 돌아보는 웹 서비스입니다. 시간·장소·비용 부담 없이 상담에 다가가고, 글만으로는 놓치는 표정까지 함께 읽는 것을 목표로 했습니다.</p>
+        <p class="case-state"><span class="state state--done"><i class="dot" aria-hidden="true"></i>완료</span></p>
+      </div>
+      <dl class="meta">
         <div><dt>기간</dt><dd>2026.08.12 – 09.29</dd></div>
-        <div><dt>팀</dt><dd>알파케어, 6명</dd></div>
-        <div><dt>사용 툴</dt><dd>ChatGPT, Photoshop</dd></div>
+        <div><dt>팀</dt><dd>알파케어 팀, 6명</dd></div>
+        <div class="mine"><dt>내 역할</dt><dd>기획발표 PPT 제작, 메인·마이페이지·마일리지샵 화면 디자인과 제작, 메인·마이페이지 구현 (React, Tailwind CSS), 필리 로고 제작, 아이디어 구상 회의 참여</dd></div>
+        <div class="wide"><dt>툴</dt><dd>ChatGPT, Photoshop, 바이브 코딩</dd></div>
       </dl>
-      
     </div>
-    <section class="case">
-    <h3 class="case__heading">사용자 분석 · 디자인 기획</h3>
-    <div class="case__text"><p>웹캠 표정으로 감정 6가지(기쁨, 슬픔, 중립, 분노, 당황, 불안)를 추정하고 AI 상담사와 채팅, 상담할수록 마일리지 적립.<br />상담 화면·AI·백엔드는 다른 팀원 담당</p><ul><li>처음 온 사람: &quot;표정으로 감정을 읽는다&quot;는 낯선 기능을 빠르게 이해시키기</li><li>다시 온 사람: 내 상담 기록을 바로 보여 주기</li><li>마일리지샵: 보유 마일리지와 바꿀 수 있는 상품을 한눈에 연결</li><li>해법: 같은 메인 주소에서 로그인 전은 기능 소개, 로그인 후는 상담 대시보드</li></ul></div>
-    
-  </section><section class="case">
-    <h3 class="case__heading">디자인 시스템</h3>
-    <div class="case__text"><ul><li>청록을 강조색, 짙은 청록을 가격·숫자 같은 정보 글자에 사용</li><li>흰색과 아주 옅은 회색 배경으로 얼굴 영상과 감정 그래프가 먼저 보이게</li><li>달력·주간 보기·감정 그래프 모두 월요일 시작 7일로 통일, 기간 어긋남 방지</li><li>감정 그래프 세로축 가운데에 중립, 점은 실제 상담 시각 위치에 표시해 하루 여러 번 상담도 구분</li></ul></div>
-    <div class="swatches"><ul><li><span class="swatch" style="background:#0D9488"></span><span class="swatch__name">청록 (강조·버튼)</span><span class="swatch__hex">#0D9488</span></li><li><span class="swatch" style="background:#1F6170"></span><span class="swatch__name">짙은 청록 (정보 글자)</span><span class="swatch__hex">#1F6170</span></li><li><span class="swatch" style="background:#111827"></span><span class="swatch__name">본문 글자</span><span class="swatch__hex">#111827</span></li><li><span class="swatch" style="background:#6b7280"></span><span class="swatch__name">보조 글자</span><span class="swatch__hex">#6B7280</span></li></ul></div>
-  </section><section class="case">
-    <h3 class="case__heading">AI 활용 과정</h3>
-    <div class="case__text"><ul><li>ChatGPT를 담당 화면(메인·마일리지샵·마이페이지) 제작에 활용</li></ul></div>
-    
-  </section><section class="case">
-    <h3 class="case__heading">최종 디자인</h3>
-    <div class="case__text"><ul><li>메인: &quot;이야기를 듣고 표정을 읽는다&quot; 한 문장과 0.7배속 배경 영상, 얼굴 랜드마크 영상 슬라이드 4장으로 서비스 흐름 전달</li><li>모바일 메인: 영상 카드와 설명을 위아래로 쌓고 손가락으로 밀어 넘기기(50px 이상)</li><li>상담 대시보드: 달력에서 날짜 선택 → 그날의 상담 목록과 시작·종료 사진, 아래로 주간 감정 그래프와 음악 추천</li><li>마일리지샵: 맨 위 보유 마일리지, 아래 교환 상품 목록, 교환 전 확인 창으로 잘못 누른 교환 방지</li><li>마이페이지: 회원정보 수정과 마일리지샵을 한곳에 두어 계정과 보상을 함께 관리</li></ul></div>
-    <div class="shots shots--desktop"><figure class="shot shot--desktop">
-    <img src="shots/feely/main-hero.jpg" alt="필리 메인 첫 화면: &quot;이야기를 듣고 표정을 읽는다&quot; 문구와 배경 영상" width="1440" height="900" loading="lazy" decoding="async" /><figcaption>메인 첫 화면</figcaption>
-  </figure><figure class="shot shot--desktop">
-    <img src="shots/feely/main-features.jpg" alt="필리 기능 소개 슬라이드: 감정 인식 장" width="2880" height="1800" loading="lazy" decoding="async" /><figcaption>메인 기능 소개 슬라이드 (4장 중 1장)</figcaption>
-  </figure><figure class="shot shot--desktop">
-    <img src="shots/feely/dashboard.jpg" alt="필리 상담 대시보드: 달력, 선택한 날의 상담 목록, 주간 감정 그래프" width="1440" height="900" loading="lazy" decoding="async" /><figcaption>리포트 (상담 대시보드·주간 감정 그래프)</figcaption>
-  </figure><figure class="shot shot--desktop">
-    <img src="shots/feely/mshop.jpg" alt="필리 마일리지샵: 보유 마일리지와 교환 상품 목록, 필리 다이어리 상품" width="1440" height="900" loading="lazy" decoding="async" /><figcaption>마일리지샵</figcaption>
-  </figure><figure class="shot shot--desktop">
-    <img src="shots/feely/mshop-exchange.jpg" alt="필리 다이어리 교환 창: 다이어리 종류와 상담 기간 선택" width="1440" height="900" loading="lazy" decoding="async" /><figcaption>마일리지샵 교환 확인 창</figcaption>
-  </figure><figure class="shot shot--desktop">
-    <img src="shots/feely/mypage.jpg" alt="필리 마이페이지: 비밀번호와 휴대폰 번호를 고치는 회원정보 수정 화면" width="1440" height="900" loading="lazy" decoding="async" /><figcaption>마이페이지 (회원정보 수정)</figcaption>
-  </figure></div>
-  </section><section class="case">
-    <h3 class="case__heading">서비스 구현</h3>
-    <div class="case__text"><ul><li>바이브 코딩으로 디자인한 화면을 React·Tailwind CSS로 직접 구현</li><li>팀원이 데이터 연동을 붙이기 쉽게 화면 구조와 이름 정리</li></ul></div>
-    
+  </header>
+  <section class="stage-wrap">
+    <div class="stage stage--1 stage--has-wide" aria-label="필리 대표 화면">
+      <figure class="screen screen--wide screen--front">
+        <figcaption class="tag">메인 배너</figcaption>
+        <img src="assets/feely/main-banner.webp" alt="필리 메인 배너 화면" loading="lazy" />
+      </figure>
+    </div>
   </section>
-  </article><article class="view panel" id="view-onbam" data-view="onbam" data-project="onbam" aria-labelledby="onbam-title">
-    
-    <div class="intro">
-      <h2 class="title" id="onbam-title">온밤 <span class="title__en" lang="en">ONBAM</span> <span class="status">진행 중</span></h2>
-      <p class="lede">잠들기 전 감정을 정리하고 수면 루틴을 돕는 모바일 앱.<br />어젯밤 잠을 하늘의 별과 해로 표현</p>
-      <dl class="meta">
-        <div><dt>역할</dt><dd>UI/UX 디자인 전체 (화면 설계, 디자인 시스템, 인터랙션).<br />바이브 코딩으로 직접 구현</dd></div>
-        <div><dt>기간</dt><dd>2026.10.21 – 12.16</dd></div>
-        <div><dt>팀</dt><dd>끝내조, 6명</dd></div>
-        <div><dt>사용 툴</dt><dd>Claude, ChatGPT</dd></div>
-      </dl>
+  <div class="case-body wrap">
+      <div class="row">
+        <p class="row-label" lang="en">MY ROLE</p>
+        <div class="row-body"><h4 class="row-title">내 역할</h4><ul class="bullets"><li>아이디어 구상 회의 참여</li><li>기획발표 PPT 제작</li><li>필리 로고 제작</li><li>메인 화면 디자인과 제작, 구현</li><li>마이페이지 화면 디자인과 제작, 구현</li><li>마일리지샵 화면 디자인과 제작</li></ul></div>
+        
+      </div>
+      <div class="row">
+        <p class="row-label" lang="en">PROCESS</p>
+        <div class="row-body"><h4 class="row-title">과정</h4><ol class="steps"><li>기획발표 PPT 제작: 문제 정의, 해결 방안, 유사 서비스 비교, 주요 기능 순서도, 실행 계획을 담은 기획 발표 자료를 만들었습니다.</li><li>메인: 상담을 시작하는 흐름이 가장 먼저 보이도록 구성하고, 문구와 배경 영상을 여러 차례 다듬었습니다.</li><li>마이페이지: 내 정보와 상담 캘린더를 찾기 쉽게 배치했습니다.</li><li>마일리지샵 제작: 상담으로 모은 마일리지를 상품으로 바꾸는 화면을 만들고, 상품 이미지 배치와 교환하기 버튼을 다듬었습니다.</li></ol></div>
+        
+      </div>
+      <div class="row">
+        <p class="row-label" lang="en">AI WORKFLOW</p>
+        <div class="row-body"><div class="ai"><h4>AI 활용 과정</h4><p>ChatGPT로 담당 화면(메인·마이페이지·마일리지샵)의 초안을 빠르게 만들었습니다. 초안을 그대로 쓰지 않고 화면마다 목적에 맞게 필요한 요소를 배치하고, 무거운 부분은 덜어내면서 세 화면의 통일성을 지켰습니다. 마일리지샵은 화면을 만든 뒤 이미지 변경, 교환하기 버튼 수정처럼 세부를 직접 확인하며 일주일 동안 여러 차례 고쳤습니다.</p></div></div>
+        
+      </div>
+      <div class="row">
+        <p class="row-label" lang="en">WORKS</p>
+        <div class="row-body"><h4 class="row-title">작업물<span class="row-note">마우스를 올리거나 스크롤하면 화면 전체를 볼 수 있어요<br />메인 아래 슬라이드는 화살표로 넘길 수 있어요</span></h4><p>메인과 마이페이지 화면을 React와 Tailwind CSS로 구현했습니다.</p></div>
+        <div class="gallery gallery--wide"><figure class="is-scroll"><div class="scrollshot" tabindex="0" role="region" aria-label="메인 전체 화면, 스크롤해서 보기"><div class="scrollshot-page"><img src="assets/feely/main-full.webp" alt="필리 메인 전체 화면" loading="lazy" /><div class="scrollshot-video" style="top:6.085319949811794%;height:38.01756587202008%"><video src="assets/feely/main-hero.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><img src="assets/feely/main-full-overlay.webp" alt="" loading="lazy" /></div><div class="scrollshot-slider" style="left:0.0000%;top:55.3952%;width:100.0000%;height:31.3676%"><img src="assets/feely/main-slide-1.webp" alt="메인 슬라이드 1 / 4" loading="lazy" /><img src="assets/feely/main-slide-2.webp" alt="메인 슬라이드 2 / 4" class="is-hidden" loading="lazy" /><img src="assets/feely/main-slide-3.webp" alt="메인 슬라이드 3 / 4" class="is-hidden" loading="lazy" /><img src="assets/feely/main-slide-4.webp" alt="메인 슬라이드 4 / 4" class="is-hidden" loading="lazy" /><button type="button" class="ss-btn" style="left:0.0000%;top:40.0000%;width:7.8125%;height:20.0000%" aria-label="이전 슬라이드" data-go="-1"></button><button type="button" class="ss-btn" style="left:92.1875%;top:40.0000%;width:7.8125%;height:20.0000%" aria-label="다음 슬라이드" data-go="1"></button><button type="button" class="ss-btn" style="left:47.2656%;top:93.8000%;width:1.7188%;height:4.4000%" aria-label="1번째 슬라이드 보기" data-to="0"></button><button type="button" class="ss-btn" style="left:48.6719%;top:94.0000%;width:1.5625%;height:4.0000%" aria-label="2번째 슬라이드 보기" data-to="1"></button><button type="button" class="ss-btn" style="left:49.9219%;top:94.0000%;width:1.5625%;height:4.0000%" aria-label="3번째 슬라이드 보기" data-to="2"></button><button type="button" class="ss-btn" style="left:51.1719%;top:94.0000%;width:1.5625%;height:4.0000%" aria-label="4번째 슬라이드 보기" data-to="3"></button></div></div></div><figcaption><b>메인</b><span>로그아웃 상태의 첫 화면입니다.<br />큰 문구와 배경 영상으로 서비스가 하는 일을 먼저 보여 줍니다.</span></figcaption></figure><figure class="is-scroll"><div class="scrollshot" tabindex="0" role="region" aria-label="마이페이지 전체 화면, 스크롤해서 보기"><div class="scrollshot-page"><img src="assets/feely/mypage-full.webp" alt="필리 마이페이지 전체 화면" loading="lazy" /></div></div><figcaption><b>마이페이지</b><span>로그인 후 첫 화면입니다.<br />한 주의 상담 기록과 감정 변화 그래프, 상담 요약을 한 화면에 모았습니다.<br />화면 속 기록은 로컬 예시 데이터입니다.</span></figcaption></figure><figure class="is-scroll"><div class="scrollshot" tabindex="0" role="region" aria-label="마일리지샵 전체 화면, 스크롤해서 보기"><div class="scrollshot-page"><img src="assets/feely/mshop-full.webp" alt="필리 마일리지샵 전체 화면" loading="lazy" /></div></div><figcaption><b>마일리지샵</b><span>상담으로 모은 마일리지를 상품으로 바꾸는 화면입니다.<br />상품 이미지 배치와 교환하기 버튼을 여러 차례 다듬었습니다.</span></figcaption></figure><figure><img src="assets/feely/mypage-edit.webp" alt="필리 마이페이지 · 회원정보 수정" loading="lazy" /><figcaption><b>마이페이지 · 회원정보 수정</b><span>입력 칸 아래에 입력 규칙을 적어 둔 회원정보 수정 화면입니다.</span></figcaption></figure></div>
+      </div>
       
-    </div>
-    <section class="case">
-    <h3 class="case__heading">사용자 분석 · 디자인 기획</h3>
-    <div class="case__text"><p>밤토리 캐릭터와 대화하며 하루 감정을 정리하고 취침·기상 루틴과 알람으로 수면 습관을 관리하는 휴식 서비스.<br />담당은 스플래시부터 설정까지 앱 전체 UI/UX (밤토리 캐릭터는 팀원이 ChatGPT로 제작, 음성 대화·백엔드·감정 분석 모델은 다른 팀원)</p><ul><li>잠들기 직전 어두운 방에서도 눈부시지 않은 화면</li><li>아침에는 숫자보다 먼저 어젯밤 잠이 어땠는지 느껴지는 화면, 첫인상은 평가받는 느낌 없이 부드럽게</li><li>수면 만족도만큼 밤에는 별, 아침에는 점수가 높을수록 높이 뜨는 해</li><li>시간대별 하늘 배경: 기상 시간부터 취침 3시간 전까지 아침 하늘, 그 밖에는 밤하늘.<br />스플래시도 밤 → 새벽 → 아침</li></ul></div>
-    
-  </section><section class="case">
-    <h3 class="case__heading">디자인 시스템</h3>
-    <div class="case__text"><ul><li>기본 색은 밤하늘 남색과 달빛 노랑 두 가지.<br />노랑은 마이크·수면모드 시작처럼 손이 가야 하는 곳에만</li><li>수면모드·기상 알람은 테마와 무관하게 항상 어두운 밤 화면 색으로 별도 묶음</li><li>색 값 대신 이름 붙인 토큰만 사용, 글꼴은 Pretendard 하나</li><li>모든 바텀시트에 같은 위치의 손잡이 줄(높이 28px), 끌어내려 닫기</li></ul></div>
-    <div class="swatches"><p class="swatches__label">기본</p><ul><li><span class="swatch" style="background:#303b60"></span><span class="swatch__name">밤하늘 남색</span><span class="swatch__hex">#303B60</span></li><li><span class="swatch" style="background:#e7b878"></span><span class="swatch__name">달빛 노랑</span><span class="swatch__hex">#E7B878</span></li><li><span class="swatch" style="background:#f5f5fa"></span><span class="swatch__name">화면 배경</span><span class="swatch__hex">#F5F5FA</span></li><li><span class="swatch" style="background:#e8ebf8"></span><span class="swatch__name">연보라 면</span><span class="swatch__hex">#E8EBF8</span></li><li><span class="swatch" style="background:#aeb8e8"></span><span class="swatch__name">별빛 라벤더</span><span class="swatch__hex">#AEB8E8</span></li><li><span class="swatch" style="background:#1c2238"></span><span class="swatch__name">밤 화면</span><span class="swatch__hex">#1C2238</span></li></ul></div>
-  </section><section class="case">
-    <h3 class="case__heading">AI 활용 과정</h3>
-    <div class="case__text"><ul><li>프롬프트 설계: Claude 작업 규칙을 CLAUDE.md에 직접 작성.<br />요청한 파일만 수정, 수정 전 설명과 승인, 삭제·이동 전 질문, 수정 후 요약</li><li>문제 해결: 6명이 함께 쓰는 저장소에서 AI가 요청하지 않은 파일·구조까지 바꾸는 문제 → 수정 범위와 승인 절차를 규칙으로 고정</li><li>결과물 개선: 시안의 여백·색이 실제 기기 상태바·내비게이션 바와 부딪히는 지점을 기기에서 확인하고 보정</li></ul></div>
-    <figure class="prompt"><figcaption>Claude 작업 규칙 (CLAUDE.md 원문)</figcaption><pre># 작업 규칙
-- 내가 요청한 파일/부분만 수정할 것. 요청하지 않은 파일은 건드리지 말 것.
-- 수정 전에 무엇을 어떻게 바꿀지 먼저 설명하고 내 승인을 받을 것.
-- 기존 코드의 구조, 이름, 스타일을 임의로 바꾸지 말 것.
-- 파일 삭제, 이동, 덮어쓰기는 반드시 먼저 물어볼 것.
-- 수정 후 무엇을 바꿨는지 요약해서 알려줄 것.
-- 한국어로 답할 것.</pre></figure>
-  </section><section class="case">
-    <h3 class="case__heading">최종 디자인</h3>
-    <div class="case__text"><ul><li>로그인은 카카오·구글 두 버튼, 초기 설정 4단계와 상단 진행 막대</li><li>밤토리 고르기: 캐릭터 이름 대신 &quot;내 이야기를 들어줘&quot;처럼 바라는 대화 방식을 먼저 표기</li><li>루틴: 같은 목록 구조에 시간대별 분위기, 완료한 줄은 어둡게 칠하고 노란 체크</li><li>수면모드는 지금 시각 하나가 주인공, 리포트는 날짜마다 그날의 감정 색</li><li>기상 알람 &quot;밀어서 끄기&quot; → 수면 만족도 슬라이더, 값에 따라 별이 켜지거나 해가 떠오름</li></ul></div>
-    <div class="tt" data-turntable aria-label="앱 최종 화면 9개, 가로로 드래그하면 돈다">
-    <div class="tt__ring" style="--n:9"><figure class="tt__item" style="--i:0"><img src="shots/onbam/login.jpg" alt="온밤 로그인: 흰 배경 위 ONBAM 로고, 카카오·구글로 시작하기 버튼" width="720" height="1560" loading="lazy" decoding="async" draggable="false" /><figcaption>로그인</figcaption></figure><figure class="tt__item" style="--i:1"><img src="shots/onbam/bamtori.jpg" alt="온밤 초기 설정 1/4: 단밤·탄밤·꿀밤·별밤토리 네 캐릭터 카드" width="720" height="1560" loading="lazy" decoding="async" draggable="false" /><figcaption>밤토리 고르기 (캐릭터: 팀원 제작)</figcaption></figure><figure class="tt__item" style="--i:2"><img src="shots/onbam/guide.jpg" alt="온밤 초기 설정 4/4: 취침 준비 알림과 기상 알람 소개, 하루 흐름 예시" width="720" height="1560" loading="lazy" decoding="async" draggable="false" /><figcaption>사용법 안내</figcaption></figure><figure class="tt__item" style="--i:3"><img src="shots/onbam/home-night.jpg" alt="온밤 밤 홈: 별 하늘 위 어젯밤 수면 만족도 78점, 취침 루틴과 기상 시각" width="720" height="1560" loading="lazy" decoding="async" draggable="false" /><figcaption>밤 홈</figcaption></figure><figure class="tt__item" style="--i:4"><img src="shots/onbam/home-morning.jpg" alt="온밤 아침 홈: 밝은 하늘 위 수면 만족도와 기상 루틴" width="720" height="1560" loading="lazy" decoding="async" draggable="false" /><figcaption>아침 홈</figcaption></figure><figure class="tt__item" style="--i:5"><img src="shots/onbam/bed-list.jpg" alt="온밤 취침 전 루틴: 어두운 별 하늘 위 추천 루틴 목록과 달밤토리" width="720" height="1560" loading="lazy" decoding="async" draggable="false" /><figcaption>취침 전 루틴</figcaption></figure><figure class="tt__item" style="--i:6"><img src="shots/onbam/wake-list.jpg" alt="온밤 기상 루틴: 밝은 아침 배경 위 추천 루틴 목록과 깐밤토리" width="720" height="1560" loading="lazy" decoding="async" draggable="false" /><figcaption>기상 루틴</figcaption></figure><figure class="tt__item" style="--i:7"><img src="shots/onbam/sleepmode.jpg" alt="온밤 수면모드: 어두운 남색 화면 가운데 큰 시계와 기상 알람 시각, 수면 사운드" width="720" height="1560" loading="lazy" decoding="async" draggable="false" /><figcaption>수면모드</figcaption></figure><figure class="tt__item" style="--i:8"><img src="shots/onbam/report.jpg" alt="온밤 리포트: 날짜마다 감정 변화 점이 찍힌 월간 달력" width="720" height="1560" loading="lazy" decoding="async" draggable="false" /><figcaption>리포트</figcaption></figure></div>
+      
   </div>
-  </section><section class="case">
-    <h3 class="case__heading">서비스 구현</h3>
-    <div class="case__text"><ul><li>바이브 코딩으로 디자인한 화면을 React·Capacitor(Android) 앱으로 직접 구현</li><li>하루 기준을 자정 대신 기상 1시간 전으로, &quot;움직임 줄이기&quot; 설정 시 애니메이션 정지</li></ul></div>
-    
-  </section>
-  </article><article class="view panel" id="view-naesarang" data-view="naesarang" data-project="naesarang" aria-labelledby="naesarang-title">
-    
-    <div class="intro">
-      <h2 class="title" id="naesarang-title">내 사랑 <span class="title__en" lang="en">My Love</span> <span class="status">진행 중</span></h2>
-      <p class="lede">반려동물을 현실 시간에 맞춰 키우는 웹 육성 게임.<br />HTML 파일 하나로 동작</p>
+</article>
+
+<article class="case" id="onbam" aria-labelledby="onbam-title">
+  <header class="case-hero wrap">
+    <p class="eyebrow"><i class="dot" aria-hidden="true"></i>03 / 05 · 팀 프로젝트 · AX 헬스케어 개발 과정 · 수료 예정</p>
+    <h2 class="display case-title" id="onbam-title" lang="en">ONBAM<span class="sr-only"> (온밤)</span></h2>
+    <div class="case-intro">
+      <div>
+        <p class="kname">온밤</p>
+        <p class="lead">밤토리 캐릭터와 대화하며 하루를 돌아보는 AI 공감형 웹앱입니다. 공감형 대화와 루틴으로 취침 전 휴식과 아침 활동을 돕는 것을 목표로 합니다.</p>
+        <p class="case-state"><span class="state state--ing"><i class="dot" aria-hidden="true"></i>진행 중</span></p>
+      </div>
       <dl class="meta">
-        <div><dt>역할</dt><dd>게임 기획, 화면 설계, 캐릭터 이미지 프롬프트 작성.<br />바이브 코딩으로 직접 구현</dd></div>
-        <div><dt>기간</dt><dd>2026.11 ~</dd></div>
-        <div><dt>팀</dt><dd>개인</dd></div>
-        <div><dt>사용 툴</dt><dd>Claude</dd></div>
+        <div><dt>기간</dt><dd>2026.10.21 – 12.16</dd></div>
+        <div><dt>팀</dt><dd>끝내조 팀, 6명</dd></div>
+        <div class="mine"><dt>내 역할</dt><dd>앱 화면 디자인 적용, 프론트엔드 구현 (React, TypeScript), API 연동, 안드로이드 앱 패키징 (Capacitor)</dd></div>
+        <div class="wide"><dt>툴</dt><dd>Claude, ChatGPT</dd></div>
       </dl>
-      
     </div>
-    <section class="case">
-    <h3 class="case__heading">사용자 분석 · 디자인 기획</h3>
-    <div class="case__text"><ul><li>강아지, 고양이, 햄스터, 고슴도치 중 하나를 아기부터 성체까지 육성</li><li>게임 규칙 직접 기획: 포만감·즐거움·행복도·청결도·컨디션 5가지 수치, 질병과 병원, 알바 미니게임, 상점</li><li>심사위원용 체험 모드(현실 1분 = 게임 1시간): 10분 남짓 안에 성장·질병·병원·앨범을 모두 겪는 흐름</li><li>공모전 규칙(HTML 1개, 4MB 미만, 외부 리소스 금지)에 맞춘 제작</li></ul></div>
-    
-  </section><section class="case">
-    <h3 class="case__heading">디자인 시스템</h3>
-    <div class="case__text"><ul><li>글꼴은 Gothic A1 하나, 굵기와 크기로 위계</li><li>톤앤톤·톤온톤 색 구성, 경고·위독 같은 위험 상태만 분명히 강조</li><li>캐릭터 4종 공통 팔레트·조명·자세를 고정해 한 디자이너가 만든 듯한 일관성</li></ul></div>
-    <div class="swatches"><ul><li><span class="swatch" style="background:#FFC18C"></span><span class="swatch__name">메인 털</span><span class="swatch__hex">#FFC18C</span></li><li><span class="swatch" style="background:#FFD1B3"></span><span class="swatch__name">복숭아</span><span class="swatch__hex">#FFD1B3</span></li><li><span class="swatch" style="background:#F5B0B5"></span><span class="swatch__name">파스텔 핑크</span><span class="swatch__hex">#F5B0B5</span></li><li><span class="swatch" style="background:#FFF0DE"></span><span class="swatch__name">크림 화이트</span><span class="swatch__hex">#FFF0DE</span></li><li><span class="swatch" style="background:#F6E49C"></span><span class="swatch__name">버터 옐로우 (의상)</span><span class="swatch__hex">#F6E49C</span></li><li><span class="swatch" style="background:#182443"></span><span class="swatch__name">딥 네이비 (의상)</span><span class="swatch__hex">#182443</span></li></ul></div>
-  </section><section class="case">
-    <h3 class="case__heading">AI 활용 과정</h3>
-    <div class="case__text"><ul><li>프롬프트 설계: 동물 캐릭터 4종을 ChatGPT로 만들기 위한 이미지 생성 프롬프트 직접 작성 (역할, 아트 디렉션, 고정 팔레트, 자세·카메라, 네거티브 프롬프트)</li><li>프롬프트 설계: 게임 기획을 수치표·규칙·디자인 규칙으로 구조화한 명세로 작성해 Claude에 전달</li><li>결과물 개선: 4종 캐릭터의 통일감을 위해 팔레트 hex 값, 조명, 정면 눈높이 카메라, 종별 자세를 고정 규칙으로 명시</li><li>문제 해결: 생성 모델은 픽셀 일치를 보장하지 못함 → &quot;기본 캐릭터는 바꾸지 말고 의상 레이어를 보정&quot; 규칙</li><li>문제 해결: Claude가 만든 코드는 빌드 규칙 검사 스크립트(HTML 1개·4MB 미만·외부 리소스 없음)와 테스트로 자동 확인</li></ul></div>
-    <figure class="prompt"><figcaption>캐릭터 아트 디렉션 프롬프트 (발췌)</figcaption><pre>## 1. 역할
-15년 이상 경력의 3D Character Designer · Game Technical Artist · … · Art Director.
-
-## 4. 공통 아트 디렉션 — 변경 금지
-- 스타일: Premium 3D Chibi Character, Soft Glossy Pastel Style, Premium Mobile Game Asset, High-end Collectible Plush Character. 따뜻하고 포근하고 몽환적, 부드럽고 둥근 실루엣, 고급 3D 렌더, 한 디자이너가 만든 듯한 일관성.
-- 조명: Dreamy soft studio lighting, warm diffused frontal key light, gentle ambient fill, soft glowing rim light, … 강한 그림자·과도한 반사·어둡고 극적인 조명 금지.
-
-## 5. 고정 색상 팔레트 (원본 이미지 실제 색이 우선)
-Main fur #FFC18C · Secondary peach #FFD1B3 · Pastel pink #F5B0B5 · Cream white #FFF0DE · …
-
-## 6. 자세·카메라 고정
-정면 얼굴, 두 눈이 카메라를 봄, 눈높이 카메라, 중립 머리, 전신, 중앙 구도, 위·옆 시선과 고개 기울임 금지.</pre></figure><figure class="prompt"><figcaption>공통 네거티브 프롬프트 (발췌)</figcaption><pre>## 21. 공통 네거티브 프롬프트
-Photorealistic animal, realistic animal proportions, aggressive expression, scary face, sharp teeth, … asymmetrical eyes, upward gaze, sideways gaze, tilted head, cropped body, rough fur, wet fur, oily fur, hard plastic fur, sharp quills, compressed ears, folded ears, hidden ears, missing tail, … flat 2D illustration, anime style, … multiple characters, collage, sprite sheet.</pre></figure><figure class="prompt"><figcaption>Claude에 준 게임 명세 중 디자인 규칙 (발췌)</figcaption><pre>## 10. 디자인 규칙
-- 폰트: Gothic A1 하나만 사용하고, 굵기와 크기로 위계를 만든다.
-- 흔한 AI 템플릿이나 뻔한 대시보드 레이아웃은 피할 것.
-- 불필요한 카드 분할, 둥근 모서리, 그림자 효과를 남용하지 말 것.
-- 의미 없는 그라데이션, 장식용 도형, 블러 효과를 사용하지 말 것.
-- 정보의 중요도에 따라 명확한 시각적 위계를 구성할 것.
-- 색상은 서로 구분 없이 튀는 색을 쓰지 말고, 톤앤톤·톤온톤으로 톤이 튀지 않게 할 것.
-- 위험 상태(경고, 위독)만 예외적으로 분명히 눈에 띄게 할 것.</pre></figure>
-  </section><section class="case">
-    <h3 class="case__heading">최종 디자인</h3>
-    <div class="case__text"><ul><li>캐릭터 4종(시바견·고양이·햄스터·고슴도치): 같은 팔레트·조명·정면 자세로 한 세트처럼</li><li>의상: 기본 캐릭터는 그대로 두고 모자·옷·망토를 겹쳐 입히는 방식</li></ul></div>
-    <div class="shots-rows" style="--per-row:4"><div class="shots-row"><figure class="shot shot--char">
-    <img src="shots/naesarang/char/shiba.webp" alt="내 사랑 캐릭터: 기본 시바견" width="640" height="591" loading="lazy" decoding="async" /><figcaption>시바견</figcaption>
-  </figure><figure class="shot shot--char">
-    <img src="shots/naesarang/char/cat.webp" alt="내 사랑 캐릭터: 기본 고양이" width="640" height="591" loading="lazy" decoding="async" /><figcaption>고양이</figcaption>
-  </figure><figure class="shot shot--char">
-    <img src="shots/naesarang/char/hamster.webp" alt="내 사랑 캐릭터: 기본 햄스터" width="640" height="599" loading="lazy" decoding="async" /><figcaption>햄스터</figcaption>
-  </figure><figure class="shot shot--char">
-    <img src="shots/naesarang/char/hedgehog.webp" alt="내 사랑 캐릭터: 기본 고슴도치" width="640" height="596" loading="lazy" decoding="async" /><figcaption>고슴도치</figcaption>
-  </figure></div><div class="shots-row"><figure class="shot shot--char">
-    <img src="shots/naesarang/char/hamster-hoodie.webp" alt="내 사랑 의상 캐릭터: 햄스터 + 네이비 후드티" width="617" height="640" loading="lazy" decoding="async" /><figcaption>햄스터 + 네이비 후드티</figcaption>
-  </figure><figure class="shot shot--char">
-    <img src="shots/naesarang/char/cat-cap.webp" alt="내 사랑 의상 캐릭터: 고양이 + 버터 옐로우 모자" width="597" height="640" loading="lazy" decoding="async" /><figcaption>고양이 + 버터 옐로우 모자</figcaption>
-  </figure><figure class="shot shot--char">
-    <img src="shots/naesarang/char/shiba-cape.webp" alt="내 사랑 의상 캐릭터: 시바견 + 버터 옐로우 망토" width="640" height="592" loading="lazy" decoding="async" /><figcaption>시바견 + 버터 옐로우 망토</figcaption>
-  </figure></div></div>
-  </section><section class="case">
-    <h3 class="case__heading">서비스 구현</h3>
-    <div class="case__text"><ul><li>바이브 코딩으로 Preact·Canvas 2D·Web Audio API 기반 게임 직접 구현</li><li>AI 코딩 에이전트에 작업을 나눠 맡기고 결과 검토·통합</li><li>체험 모드를 직접 플레이하며 수치 조정 중</li></ul></div>
-    
+  </header>
+  <section class="stage-wrap">
+    <div class="stage stage--3" aria-label="온밤 대표 화면">
+      <figure class="screen screen--phone screen--back-l">
+        <figcaption class="tag">02 아침 루틴</figcaption>
+        <img src="assets/onbam/v2-routine-morning.webp" alt="온밤 아침 루틴 화면" loading="lazy" />
+      </figure>
+      <figure class="screen screen--phone screen--front is-now">
+        <figcaption class="tag">01 아침 홈</figcaption>
+        <img src="assets/onbam/v2-home-morning.webp" alt="온밤 아침 홈 화면" loading="lazy" />
+      </figure>
+      <figure class="screen screen--phone screen--back-r">
+        <figcaption class="tag">03 리포트</figcaption>
+        <img src="assets/onbam/v2-report.webp" alt="온밤 리포트 화면" loading="lazy" />
+      </figure>
+    </div>
   </section>
-  </article><article class="view panel" id="view-milliroom" data-view="milliroom" data-project="milliroom" aria-labelledby="milliroom-title">
-    
-    <div class="intro">
-      <h2 class="title" id="milliroom-title">밀리룸 <span class="title__en" lang="en">Milliroom</span> <span class="status">진행 중</span></h2>
-      <p class="lede">방을 mm 단위로 그리고 가구를 치수대로 배치해 보는 웹 인테리어 평면도 도구</p>
+  <div class="case-body wrap">
+      <div class="row">
+        <p class="row-label" lang="en">MY ROLE</p>
+        <div class="row-body"><h4 class="row-title">내 역할</h4><ul class="bullets"><li>앱 화면 디자인 적용 (v3 디자인 전체 적용)</li><li>프론트엔드 구현 (React, TypeScript, Vite, React Router)</li><li>API 명세 기준 화면 연동 (회원·설정·홈·수면·루틴·리포트)</li><li>안드로이드 앱 패키징 (Capacitor): 스플래시, 취침 알림, 기상 알람</li></ul></div>
+        
+      </div>
+      <div class="row">
+        <p class="row-label" lang="en">PROCESS</p>
+        <div class="row-body"><h4 class="row-title">과정</h4><ol class="steps"><li>홈 화면: 프론트엔드 폴더 구조를 만들고, 메인 홈을 라이트·다크 두 가지로 구현했습니다. 시간대에 따라 아침 하늘과 밤 하늘이 바뀝니다.</li><li>루틴과 알림: 기상·취침 루틴 화면을 만들고, 취침 알림과 기상 알람을 앱에 넣었습니다.</li><li>안드로이드 앱: Capacitor로 안드로이드 앱을 만들고, 스플래시 화면과 기종별 반응형을 맞췄습니다.</li><li>API 연동과 리포트: 명세에 맞춰 회원·설정·홈·수면·루틴·리포트 API를 화면에 연결하고, 리포트에 감정 완화 차트와 홈 튜토리얼을 더했습니다.</li></ol></div>
+        
+      </div>
+      <div class="row">
+        <p class="row-label" lang="en">AI WORKFLOW</p>
+        <div class="row-body"><div class="ai"><h4>AI 활용 과정</h4><p>Claude Code와 함께 프론트엔드 핵심 기능을 구현했습니다. 직접 올린 커밋 30개 중 28개가 Claude와 함께 작업한 기록입니다.</p><ul class="bullets"><li>시간대별 하늘: 수면 만족도 점수만큼 별이 뜨는 밤하늘과, 점수만큼 해가 높이 뜨는 아침 하늘을 기상·취침 시간에 맞춰 바꿔 보여 줍니다.</li><li>기상 알람과 취침 알림: Capacitor 안드로이드 앱에 잠금 화면 위 알람 화면, 밀어서 끄기, 5분 후 다시 알림, 취침 30분 전 알림을 넣었습니다.</li><li>API 연동: 명세에 맞춰 회원·설정·홈·수면·루틴·리포트를 연결하고, 서버 응답이 없을 때는 기기에 저장한 값으로 계속 동작하게 했습니다.</li><li>감정 완화 차트와 홈 튜토리얼: 대화 전후 점수를 표정과 화살표로 보여 주는 차트와, 실제 버튼 위치를 재서 한 단계씩 짚어 주는 튜토리얼을 만들었습니다.</li></ul><p>결과물은 앱에서 직접 확인하며 고쳤습니다. 감정 완화 차트는 색칠 범위, 표정 위치, 화살표 방향을 여러 차례 바꿨고, 악화·유지·완화 판정을 AI 서버와 같은 기준으로 맞췄습니다. 팀원 코드와 합치다 잘린 함수로 빌드가 멈췄을 때는 원인을 찾아 정리했습니다.</p></div></div>
+        
+      </div>
+      <div class="row">
+        <p class="row-label" lang="en">WORKS</p>
+        <div class="row-body"><h4 class="row-title">작업물<span class="row-note">튜토리얼 화면은 누르면 다음 단계로 넘어가요<br />취침 루틴·수면모드·수면 만족도 화면은 직접 눌러 볼 수 있어요</span></h4><p>진행 중인 프로젝트입니다. 캡처는 모두 안드로이드 앱에서 실제로 동작하는 화면을 찍은 것입니다.<br />취침 루틴·수면모드·수면 만족도 칸은 앱 화면 코드를 그대로 빌드한 데모입니다.</p></div>
+        <div class="gallery gallery--phone" style="--cols:4"><figure><button type="button" class="tap-steps" aria-label="홈 튜토리얼: 눌러서 다음 단계 보기 (1 / 5)"><img src="assets/onbam/cut/tutorial-1.webp" alt="온밤 홈 튜토리얼 1단계" loading="lazy" /><img src="assets/onbam/cut/tutorial-2.webp" alt="온밤 홈 튜토리얼 2단계" loading="lazy" class="is-hidden" /><img src="assets/onbam/cut/tutorial-3.webp" alt="온밤 홈 튜토리얼 3단계" loading="lazy" class="is-hidden" /><img src="assets/onbam/cut/tutorial-4.webp" alt="온밤 홈 튜토리얼 4단계" loading="lazy" class="is-hidden" /><img src="assets/onbam/cut/tutorial-5.webp" alt="온밤 홈 튜토리얼 5단계" loading="lazy" class="is-hidden" /></button><figcaption><b>홈 튜토리얼</b><span>실제 버튼 위치를 재서 대화·리포트·루틴·설정을 한 단계씩 짚어 줍니다.</span></figcaption></figure><figure><img src="assets/onbam/cut/home-night.webp" alt="온밤 밤 홈" loading="lazy" /><figcaption><b>밤 홈</b><span>밤하늘 위에 수면 만족도와 오늘 밤 수면 계획을 둡니다.</span></figcaption></figure><figure><div class="demo-frame"><img src="assets/onbam/cut/bed-routine.webp" alt="온밤 취침 루틴" loading="lazy" /><iframe src="demo/onbam/index.html?screen=bed" title="취침 루틴 직접 움직여 보기" loading="lazy" tabindex="0"></iframe></div><figcaption><b>취침 루틴</b><span>추천 루틴에서 오늘 밤 할 일을 고르고, 직접 추가할 수도 있습니다.<br />줄을 누르면 완료 체크, '방법'을 누르면 달밤토리가 방법을 알려 줍니다.</span></figcaption></figure><figure><div class="shot-fx"><img src="assets/onbam/cut/voice-chat-night.webp" alt="온밤 밤토리와 대화" loading="lazy" /><i class="pulse" aria-hidden="true" style="left:49.95%;top:88.96%;width:19.72%"></i></div><figcaption><b>밤토리와 대화</b><span>음성이나 글로 오늘 하루를 이야기합니다.<br />듣는 동안 마이크에 파동이 퍼집니다.</span></figcaption></figure><figure><div class="demo-frame"><img src="assets/onbam/cut/sleepmode.webp" alt="온밤 수면모드" loading="lazy" /><iframe src="demo/onbam/index.html?screen=sleep" title="수면모드 직접 움직여 보기" loading="lazy" tabindex="0"></iframe></div><figcaption><b>수면모드</b><span>지금 시각과 기상 알람 시간을 크게 보여 줍니다.<br />▶를 누르면 실제 수면 사운드가 나오고, 일시정지하면 자동 종료 시간도 멈춥니다.</span></figcaption></figure><figure><div class="demo-frame"><img src="assets/onbam/cut/sleep-score-morning.webp" alt="온밤 수면 만족도" loading="lazy" /><iframe src="demo/onbam/index.html?screen=rating" title="수면 만족도 직접 움직여 보기" loading="lazy" tabindex="0"></iframe></div><figcaption><b>수면 만족도</b><span>슬라이더를 움직이면 점수만큼 해가 떠오르고 하늘이 밝아집니다.</span></figcaption></figure><figure><img src="assets/onbam/cut/report-calendar.webp" alt="온밤 리포트 캘린더" loading="lazy" /><figcaption><b>리포트 캘린더</b><span>날짜마다 대화 전후 감정 변화(악화·유지·완화)를 점으로 표시합니다.</span></figcaption></figure><figure><img src="assets/onbam/cut/report-analysis.webp" alt="온밤 일일 리포트" loading="lazy" /><figcaption><b>일일 리포트</b><span>감정 완화 차트와 AI 감정 분석으로 대화 전후 마음 변화를 보여 줍니다.</span></figcaption></figure></div>
+      </div>
+      
+      
+  </div>
+</article>
+
+<article class="case" id="naesarang" aria-labelledby="naesarang-title">
+  <header class="case-hero wrap">
+    <p class="eyebrow"><i class="dot" aria-hidden="true"></i>04 / 05 · 개인 프로젝트 · 공모전 출품 목표</p>
+    <h2 class="display case-title" id="naesarang-title" lang="en">MY LOVE<span class="sr-only"> (내 사랑)</span></h2>
+    <div class="case-intro">
+      <div>
+        <p class="kname">내 사랑</p>
+        <p class="lead">반려동물을 키우는 육성 웹 게임입니다. saaskr 게임 공모전 출품을 목표로, 공모전 규칙에 맞춰 만들고 있습니다.</p>
+        <p class="case-state"><span class="state state--ing"><i class="dot" aria-hidden="true"></i>진행 중</span></p>
+      </div>
       <dl class="meta">
-        <div><dt>역할</dt><dd>기획, 화면 설계.<br />바이브 코딩으로 직접 구현</dd></div>
-        <div><dt>기간</dt><dd>2026.11 ~</dd></div>
-        <div><dt>팀</dt><dd>개인</dd></div>
-        <div><dt>사용 툴</dt><dd>Claude</dd></div>
+        <div><dt>기간</dt><dd>2026.11 ~ (진행 중)</dd></div>
+        <div><dt>팀</dt><dd>개인 · saaskr 게임 공모전 출품 목표</dd></div>
+        <div class="mine"><dt>내 역할</dt><dd>게임 기획, 화면 설계, 캐릭터 이미지 프롬프트 작성, 구현 (Preact, Canvas 2D)</dd></div>
+        <div class="wide"><dt>툴</dt><dd>ChatGPT, Claude</dd></div>
       </dl>
-      
     </div>
-    <section class="case">
-    <h3 class="case__heading">사용자 분석 · 디자인 기획</h3>
-    <div class="case__text"><ul><li>목표: 가구를 사기 전에 실제 치수로 들어가는지 확인</li><li>가로·세로 치수로 방을 만들고 벽을 끌어 옮기며 평면도 작성</li></ul></div>
-    
-  </section><section class="case">
-    <h3 class="case__heading">디자인 시스템</h3>
-    <div class="case__text"><ul><li>색, 글꼴, 간격은 디자인 토큰 파일 한 곳에만 정의하고 화면은 그 값만 사용</li><li>모든 치수는 mm 정수로 표기</li></ul></div>
-    
-  </section><section class="case">
-    <h3 class="case__heading">AI 활용 과정</h3>
-    <div class="case__text"><ul><li>프롬프트 설계: Claude에 구조 원칙을 먼저 제시.<br />단위는 mm 정수, 계산과 화면 분리, 디자인 값은 토큰 한 곳</li><li>문제 해결: 계산을 화면과 분리해 2D 평면도와 이후 3D 보기가 같은 데이터를 쓰도록 설계</li></ul></div>
-    
-  </section><section class="case">
-    <h3 class="case__heading">최종 디자인</h3>
-    <div class="case__text"><ul><li>벽마다 길이를 바로 옆에 표기, 끄는 동안 치수 변화가 실시간으로 보이게</li><li>Ctrl은 100mm 단위 맞춤, Shift는 여러 벽 함께 선택</li><li>드래그 한 번 = 실행 취소 한 번, 손으로 한 동작 단위로 되돌리기</li></ul></div>
-    
-  </section><section class="case">
-    <h3 class="case__heading">서비스 구현</h3>
-    <div class="case__text"><ul><li>바이브 코딩으로 React·Konva·Tailwind CSS 기반 편집기 직접 구현</li><li>다음 단계: 꼭짓점 편집, 치수로 만드는 가구 빌더, 가구 겹침 경고, 문·창문, 3D 보기와 저장</li></ul></div>
-    
+  </header>
+  <section class="stage-wrap">
+    <div class="stage stage--1 stage--has-wide" aria-label="내 사랑 대표 화면">
+      <figure class="screen screen--wide screen--front">
+        <figcaption class="tag">웹 게임 화면</figcaption>
+        <img src="assets/naesarang/home.jpg" alt="내 사랑 웹 게임 화면 화면" loading="lazy" />
+      </figure>
+    </div>
   </section>
-  </article></main></div></div>
-  </body>
+  <div class="case-body wrap">
+      <div class="row">
+        <p class="row-label" lang="en">MY ROLE</p>
+        <div class="row-body"><h4 class="row-title">내 역할</h4><ul class="bullets"><li>게임 기획과 화면 설계</li><li>캐릭터 이미지 프롬프트 작성</li><li>구현 (Preact, Canvas 2D)</li></ul></div>
+        
+      </div>
+      <div class="row">
+        <p class="row-label" lang="en">PROCESS</p>
+        <div class="row-body"><h4 class="row-title">과정</h4><ol class="steps"><li>다섯 가지 수치를 관리하고, 병원·알바·상점으로 돌봄의 흐름을 넓혔습니다.</li><li>체험 모드에서는 현실 1분을 게임 1시간으로 돌려, 10분 안에 성장·질병·병원·앨범을 모두 경험하게 했습니다.</li><li>캐릭터들이 같은 팔레트, 조명, 자세를 공유합니다. 의상은 모자, 옷, 망토를 겹쳐 입히는 방식입니다.</li><li>의상과 아이콘: Blender로 의상 10종을 만들어 캐릭터 4종에 맞춰 입히고(39벌 피팅), 물품 아이콘 11종을 만들어 상점과 보관함에 넣었습니다.</li></ol></div>
+        
+      </div>
+      <div class="row">
+        <p class="row-label" lang="en">AI WORKFLOW</p>
+        <div class="row-body"><div class="ai"><h4>AI 활용 과정</h4><p>캐릭터용 이미지 프롬프트를 역할, 아트 디렉션, 고정 팔레트, 자세·카메라, 네거티브 프롬프트 순서로 직접 짰습니다. 의상을 입히면 캐릭터와 겹쳐 보이는 문제가 생겨, 툴과 프롬프트를 바꿔 가며 해결하고 있습니다. 기본 캐릭터는 그대로 두고 의상 레이어만 보정하는 규칙을 정했습니다.</p></div></div>
+        
+      </div>
+      <div class="row">
+        <p class="row-label" lang="en">WORKS</p>
+        <div class="row-body"><h4 class="row-title">작업물</h4><p>진행 중인 프로젝트입니다. 같은 팔레트·조명·자세를 공유하는 캐릭터에 의상을 겹쳐 입혔습니다.</p></div>
+        <div class="gallery gallery--square"><figure><img src="assets/naesarang/char/shiba-cape.webp" alt="내 사랑 망토 의상" loading="lazy" /><figcaption><b>망토 의상</b><span>케이프 2종을 캐릭터 4종 모두에 입혔습니다.</span></figcaption></figure><figure><img src="assets/naesarang/char/cat-cap.webp" alt="내 사랑 모자 의상" loading="lazy" /><figcaption><b>모자 의상</b><span>원본은 두고 모자 레이어만 겹쳤습니다.</span></figcaption></figure><figure><img src="assets/naesarang/char/hamster-hoodie.webp" alt="내 사랑 후드 의상" loading="lazy" /><figcaption><b>후드 의상</b><span>상점 의상 탭에서 미리 입어 본 뒤 삽니다.</span></figcaption></figure></div>
+      </div>
+      
+      
+  </div>
+</article>
+
+<article class="case" id="milliroom" aria-labelledby="milliroom-title">
+  <header class="case-hero wrap">
+    <p class="eyebrow"><i class="dot" aria-hidden="true"></i>05 / 05 · 개인 프로젝트</p>
+    <h2 class="display case-title" id="milliroom-title" lang="en">MILLIROOM<span class="sr-only"> (밀리룸)</span></h2>
+    <div class="case-intro">
+      <div>
+        <p class="kname">밀리룸</p>
+        <p class="lead">방 분위기를 바꾸거나 새 가구를 들이기 전에, 웹 브라우저에서 인테리어를 직접 조작하며 미리 해보는 서비스입니다.</p>
+        <p class="case-state"><span class="state state--plan"><i class="dot" aria-hidden="true"></i>기획 중</span></p>
+      </div>
+      <dl class="meta">
+        <div><dt>기간</dt><dd>2026.11 ~ (진행 중)</dd></div>
+        <div><dt>팀</dt><dd>개인 프로젝트</dd></div>
+        <div class="mine"><dt>내 역할</dt><dd>서비스 기획, 평면 설계와 조작 방식 정의, 화면 설계</dd></div>
+        <div class="wide"><dt>툴</dt><dd>Claude</dd></div>
+      </dl>
+    </div>
+  </header>
+  <section class="stage-wrap">
+    <div class="stage stage--1 stage--has-wide" aria-label="밀리룸 대표 화면">
+      <figure class="screen screen--wide screen--front">
+        <figcaption class="tag">메인 배너</figcaption>
+        <img src="assets/milliroom/banner.webp" alt="밀리룸 메인 배너 화면" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+  <div class="case-body wrap">
+      <div class="row">
+        <p class="row-label" lang="en">MY ROLE</p>
+        <div class="row-body"><h4 class="row-title">내 역할</h4><ul class="bullets"><li>서비스 기획</li><li>평면 설계와 조작 방식 정의</li><li>화면 설계</li></ul></div>
+        
+      </div>
+      <div class="row">
+        <p class="row-label" lang="en">PROCESS</p>
+        <div class="row-body"><h4 class="row-title">과정</h4><ol class="steps"><li>방 치수를 입력해 평면도를 만들고, 벽·문·창문 위치를 정하는 것으로 시작합니다.</li><li>가구를 실제 치수대로 배치하며 공간을 꾸밀 수 있습니다. 마감재, 조명, 설비도 한 화면에서 고릅니다.</li><li>치수와 옵션으로 가구를 직접 설계하는 파라메트릭 가구 빌더를 함께 기획했습니다.</li><li>메인 페이지: 서비스를 소개하는 메인 페이지와 배너를 만들고, 소개 문구를 인테리어 중심으로 다듬었습니다.</li></ol></div>
+        
+      </div>
+      
+      <div class="row">
+        <p class="row-label" lang="en">WORKS</p>
+        <div class="row-body"><h4 class="row-title">작업물</h4><p>서비스를 소개하는 메인 페이지입니다.</p></div>
+        <div class="gallery gallery--wide"><figure><img src="assets/milliroom/main-page.webp" alt="밀리룸 메인 페이지" loading="lazy" /><figcaption><b>메인 페이지</b><span>첫 화면에서 세 단계 사용 방법까지 이어 보여 줍니다.</span></figcaption></figure></div>
+      </div>
+      
+      
+  </div>
+</article>
+
+<section class="about wrap" id="about" aria-labelledby="about-title">
+  <p class="section-label">ABOUT</p>
+  <h2 class="big" id="about-title">디자인을 보면 <strong>&quot;어떻게 만들었을까&quot;</strong>를 먼저 생각합니다.</h2>
+  <div class="about-grid">
+    <div>
+      <div class="about-text"><p>길을 걷다 보이는 간판과 광고, 패키지, 자주 쓰는 앱까지 디자인에 자연스럽게 관심이 생겼습니다. 아쉬운 부분이 보이면 &quot;이만큼 옮기면, 색을 바꾸면 어떨까&quot;를 직접 그려 보곤 했습니다.</p><p>그 관심이 기획과 디자인 작업으로 이어졌습니다. 여러 프로젝트에서 UI/UX 디자인, 캐릭터 제작, 이미지 편집, 웹 화면 구현을 경험했고, 구상한 아이디어가 실제 결과물이 되는 과정에서 디자인을 직업으로 삼고 싶다는 생각을 굳혔습니다.</p></div>
+    </div>
+    <ol class="strengths"><li><span class="n">01</span><p><strong>모르는 표현은 직접 찾아 익힙니다</strong><br />작업 사례와 짧은 강의 영상을 보며 따라 만들고, 익힌 방법을 진행 중인 작업에 바로 적용합니다.</p></li><li><span class="n">02</span><p><strong>세부를 꼼꼼히 봅니다</strong><br />색, 이미지 배치, 선 한 줄에도 분위기가 달라진다는 것을 알기에 여러 방법을 시도하고 더 나은 결과를 찾습니다.</p></li><li><span class="n">03</span><p><strong>팀과 소통하며 일합니다</strong><br />요구사항과 역할을 함께 정리하고, 진행 상황과 문제를 공유해 함께 해결 방법을 찾습니다.</p></li></ol>
+  </div>
+  <div class="about-grid about-grid--sub">
+    <div>
+      <h3 class="row-title">협업</h3>
+      <div class="about-text"><p>팀 프로젝트에서는 초기에 요구사항과 역할을 함께 정리하고, 진행 중에는 상황과 문제를 공유하며 해결 방법을 논의했습니다.</p><p>화면 구조와 동작, 구현 범위를 팀원과 맞춰 나가며, 디자인 의도가 구현까지 전달되도록 조율했습니다. 역할과 일정이 바뀔 때 빠르게 공유하는 것이 협업에서 가장 중요하다는 것을 배웠습니다.</p></div>
+    </div>
+    <div>
+      <h3 class="row-title">툴</h3>
+      <ul class="tools"><li>ChatGPT</li><li>Claude</li><li>Claude Code</li><li>Photoshop</li><li>HTML·CSS</li><li>React</li><li>TypeScript</li><li>Git·GitHub</li><li>Notion</li></ul>
+      <h3 class="row-title row-title--gap">자격·교육</h3>
+      <ul class="facts"><li>AI-901 · 마이크로소프트 · 2026.11</li><li>정보처리기사 필기 · 한국산업인력공단 · 2026.09</li><li>GTQ 1급 · 한국생산성본부 · 2012.11</li><li>스마트인재개발원 AX 헬스케어 개발 과정 · 2026.06.19 – 2026.12.16 (960시간) · 수료 예정</li></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="contact wrap" id="contact" aria-labelledby="contact-title">
+  <p class="section-label">CONTACT</p>
+  <h2 class="display contact-title" id="contact-title" lang="en">MIN<br />JISEON</h2>
+  <dl class="contact-info">
+    <div><dt>이름</dt><dd>민지선</dd></div>
+    <div><dt>이메일</dt><dd><a href="mailto:youil95129@gmail.com">youil95129@gmail.com</a></dd></div>
+    <div><dt>연락처</dt><dd><a href="tel:01066140129">010-6614-0129</a></dd></div>
+  </dl>
+  <div class="contact-links">
+    
+    <a class="btn btn--solid" href="files/cover-letter.pdf" target="_blank" rel="noopener">자기소개서 PDF</a>
+    <a class="btn btn--line" href="https://github.com/youil129" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+<script src="js/main.js" defer></script>
+</body>
 </html>

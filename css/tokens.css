@@ -1,0 +1,44 @@
+/* 역할: 포트폴리오 디자인 토큰(색 4개, 폰트 2종, 타입 스케일 5단계, 8px 간격). 근거: docs/DESIGN_SYSTEM.md
+   이 파일 밖에서 새 색·글자 크기·여백 값을 만들지 않는다. site.css는 여기 변수만 쓴다. */
+:root {
+  /* ✏️ 수정 포인트: 색 4개 */
+  --night: #0F1220;   /* 바탕 (깊은 밤 남색) */
+  --paper: #EEF0F5;   /* 주 글자, 밝은 면 (night 위 16.3:1) */
+  --mist:  #A3AAB8;   /* 보조 글자 (night 위 8.0:1) */
+  --signal:#FF5B3A;   /* 포인트: 진행 표시, 외곽선, 점 (night 위 6.0:1) */
+
+  /* 투명 판·선·그림자는 위 색의 투명도로만 만든다 (새 색 아님) */
+  --glass: rgba(238, 240, 245, .08);   /* paper 8% */
+  --line:  rgba(238, 240, 245, .18);   /* paper 18% */
+  --dot-off: rgba(238, 240, 245, .22); /* paper 22% */
+  --glow:  rgba(238, 240, 245, .06);   /* paper 6%, 배경 빛 */
+  --halo:  rgba(255, 91, 58, .2);      /* signal 20%, 점 둘레 */
+  --shadow-near: 0 32px 64px rgba(15, 18, 32, .72), 0 8px 16px rgba(15, 18, 32, .48);
+  --shadow-far:  0 16px 32px rgba(15, 18, 32, .56);
+
+  /* 폰트 2종: 표제(영문 이름·번호·라벨) + 본문(한글 전체) */
+  --display: "Unbounded", "Pretendard Variable", Pretendard, sans-serif;
+  --text: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+
+  /* ✏️ 수정 포인트: 타입 스케일 5단계 (데스크톱) */
+  --t1: 14px;   /* 라벨, 캡션 */
+  --t2: 16px;   /* 본문 */
+  --t3: 24px;   /* 리드 문장, 소제목 */
+  --t4: 48px;   /* 섹션 큰 제목 */
+  --t5: clamp(48px, 8.9vw, 128px); /* 영문 디스플레이 (390px에서 48, 1440px에서 128) */
+
+  /* 8px 그리드 */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px; --s8: 64px; --s10: 80px; --s12: 96px; --s16: 128px;
+  --gutter: var(--s10);   /* 좌우 여백 */
+  --bar-h: var(--s10);    /* 상단 바 높이 */
+}
+
+/* 모바일: 같은 5단계를 작게, 여백을 줄인다 */
+@media (max-width: 720px) {
+  :root {
+    --t3: 20px;
+    --t4: 32px;
+    --gutter: var(--s3);
+    --bar-h: var(--s8);
+  }
+}
